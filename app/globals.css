@@ -1,0 +1,176 @@
+@import url('https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700&f[]=satoshi@400,500,700,900&display=swap');
+@import "tailwindcss";
+
+:root {
+  --paper:      #f4efe3;
+  --paper-2:    #ece3d1;
+  --paper-deep: #e4d9c2;
+  --ink:        #221f1a;
+  --ink-soft:   #5d564a;
+  --ink-faint:  #8b8474;
+  --leaf:       #3f6b4a;
+  --leaf-deep:  #2b4a34;
+  --leaf-bright:#4f8159;
+  --clay:       #b8754a;
+  --line:       rgba(34, 31, 26, 0.14);
+  --line-soft:  rgba(34, 31, 26, 0.08);
+  --leaf-soft:  rgba(63, 107, 74, 0.12);
+  --leaf-glow:  rgba(63, 107, 74, 0.06);
+
+  --font-display: "Gambetta", Georgia, "Times New Roman", serif;
+  --font-body:    "Satoshi", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--leaf); color: var(--paper); }
+
+.font-display { font-family: var(--font-display); font-weight: 500; }
+.font-body    { font-family: var(--font-body); }
+
+/* warm archival paper grain */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* eyebrow kicker */
+.kicker {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--leaf);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.kicker .seed {
+  width: 18px; height: 18px;
+  flex: none;
+}
+
+/* display heading sizes */
+.h-hero { font-size: clamp(3rem, 12vw, 7.5rem); line-height: 0.92; letter-spacing: -0.025em; }
+.h-sec  { font-size: clamp(2.1rem, 6.2vw, 4rem); line-height: 1.0; letter-spacing: -0.02em; }
+.h-sub  { font-size: clamp(1.5rem, 4vw, 2.3rem); line-height: 1.08; letter-spacing: -0.015em; }
+
+.lede { font-size: clamp(1.05rem, 2.4vw, 1.3rem); line-height: 1.6; color: var(--ink-soft); }
+
+/* archival photo frame with album corners */
+.frame {
+  position: relative;
+  background: var(--paper);
+  padding: 10px;
+  box-shadow: 0 1px 0 rgba(34,31,26,0.04), 0 30px 60px -30px rgba(34,31,26,0.45);
+  border: 1px solid var(--line-soft);
+}
+.frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.frame .corner {
+  position: absolute; width: 16px; height: 16px;
+  border-color: var(--leaf); z-index: 2;
+}
+.corner.tl { top: 4px; left: 4px; border-top: 2px solid; border-left: 2px solid; }
+.corner.tr { top: 4px; right: 4px; border-top: 2px solid; border-right: 2px solid; }
+.corner.bl { bottom: 4px; left: 4px; border-bottom: 2px solid; border-left: 2px solid; }
+.corner.br { bottom: 4px; right: 4px; border-bottom: 2px solid; border-right: 2px solid; }
+
+/* warm grade so a mixed photo set reads as one brand */
+.warm img { filter: saturate(0.96) contrast(1.02) brightness(1.01) sepia(0.06); }
+
+.rule { height: 1px; background: var(--line); width: 100%; }
+
+@layer components {
+  .btn-call {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--leaf); color: var(--paper);
+    font-weight: 700; font-size: 0.95rem; letter-spacing: 0.01em;
+    padding: 0.95rem 1.5rem; border-radius: 999px;
+    min-height: 48px;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+  .btn-call:hover { background: var(--leaf-deep); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--ink); font-weight: 600; font-size: 0.95rem;
+    padding: 0.85rem 1.3rem; border-radius: 999px; min-height: 48px;
+    border: 1px solid var(--line);
+    transition: border-color 0.25s ease, background 0.25s ease;
+  }
+  .btn-ghost:hover { border-color: var(--leaf); background: var(--leaf-glow); }
+}
+
+.link-underline {
+  background-image: linear-gradient(var(--leaf), var(--leaf));
+  background-size: 0% 1.5px; background-repeat: no-repeat;
+  background-position: left 100%;
+  transition: background-size 0.3s ease;
+  padding-bottom: 2px;
+}
+.link-underline:hover { background-size: 100% 1.5px; }
+
+/* the quilt: gentle fabric breath + stitched seams */
+@keyframes quiltbreath {
+  0%, 100% { transform: scale(1.001); }
+  50%      { transform: scale(1.05); }
+}
+.quilt-patch {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  border-radius: 4px;
+}
+.quilt-patch::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1.5px dashed rgba(244, 239, 227, 0.7);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 2;
+}
+.quilt-patch img {
+  width: 100%; height: 100%; object-fit: cover;
+  animation: quiltbreath 11s ease-in-out infinite;
+  will-change: transform;
+}
+.quilt-cap {
+  position: absolute; inset: 0; z-index: 3;
+  display: flex; align-items: flex-end;
+  padding: 0.85rem;
+  background: linear-gradient(to top, rgba(43, 74, 52, 0.78), rgba(43, 74, 52, 0) 62%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.quilt-patch:hover .quilt-cap { opacity: 1; }
+.quilt-patch:hover img { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .quilt-patch img { animation: none !important; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
